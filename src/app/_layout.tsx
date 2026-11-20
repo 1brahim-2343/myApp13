@@ -1,18 +1,81 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { AuthProvider, useAuth } from "@/context/AuthContext";
+import { getDatabase } from "@/database/database";
+import { appTheme, palette } from "@/theme/theme";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { PaperProvider, Text } from "react-native-paper";
+import { Stack } from "expo-router";
+function RootNavigator() {
+  const { token, isLoading } = useAuth();
+  const [databaseReady, setDatabaseReady] = useState(false);
+  const [databaseError, setDatabaseError] = useState(false);
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+  useEffect(() => {
+    let mounted = true;
 
-SplashScreen.preventAutoHideAsync();
+    getDatabase()
+      .then(() => {
+        if (mounted) {
+          setDatabaseReady(true);
+        }
+      })
+      .catch((error) => {
+        console.error("Database init failed", error);
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+        if (mounted) {
+          setDatabaseError(true);
+        }
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  if (databaseError) {
+    return (
+      <View style={styles.center}>
+        <Text variant="titleMedium">Database failed</Text>
+        <Text>Try again</Text>
+      </View>
+    );
+  }
+  if (isLoading || !databaseReady) {
+    return (
+      <View style={styles.center}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Protected guard={!token}>
+        <Stack.Screen name="login" />
+      </Stack.Protected>
+
+      <Stack.Protected guard={!!token}>
+        <Stack.Screen name="(app)" />
+      </Stack.Protected>
+    </Stack>
   );
 }
+
+export default function RootLayout() {
+  return (
+    <PaperProvider theme={appTheme}>
+      <AuthProvider>
+        <RootNavigator />
+      </AuthProvider>
+    </PaperProvider>
+  );
+}
+
+const styles = StyleSheet.create({
+  center: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 12,
+    padding: 24,
+    backgroundColor: palette.background,
+  },
+});
