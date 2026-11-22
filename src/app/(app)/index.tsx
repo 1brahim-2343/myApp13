@@ -64,9 +64,9 @@ export default function DashboardPage() {
         <View style={styles.heading}>
           <Text variant="headlineMedium" style={styles.title}>
             Bizman CRM
-          </Text>{" "}
+          </Text>
           <Text variant="headlineMedium" style={styles.subtitle}>
-            Bizness in a glance
+            Business in a glance
           </Text>
         </View>
         <Button icon="logout" mode="text" compact onPress={logout}>

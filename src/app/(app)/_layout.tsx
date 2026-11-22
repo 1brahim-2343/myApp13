@@ -23,26 +23,26 @@ export default function AppTabsLayout() {
         name="index"
         options={{
           title: "Dashboard",
-          tabBarIcon: ({ focused, size }) => {
+          tabBarIcon: ({ focused, size }) => (
             <MaterialCommunityIcons
               name="view-dashboard-outline"
               color={focused ? palette.primary : palette.muted}
               size={size}
-            />;
-          },
+            />
+          ),
         }}
       />
       <Tabs.Screen
         name="clients"
         options={{
           title: "Clients",
-          tabBarIcon: ({ focused, size }) => {
+          tabBarIcon: ({ focused, size }) => (
             <MaterialCommunityIcons
               name="account-group-outline"
               color={focused ? palette.primary : palette.muted}
               size={size}
-            />;
-          },
+            />
+          ),
         }}
       />
     </Tabs>
