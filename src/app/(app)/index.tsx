@@ -1,4 +1,5 @@
 import { BarChart } from "@/components/BarChart";
+import { PieChart } from "@/components/PieChart";
 import { StatCard } from "@/components/StatCard";
 import { useAuth } from "@/context/AuthContext";
 import { getDashboardStats } from "@/database/saleRepository";
@@ -95,7 +96,8 @@ export default function DashboardPage() {
             />
           </View>
 
-          <BarChart title="Last 6 months" points={stats?.monthlySales ?? []} />
+          {/* <BarChart title="Last 6 months" points={stats?.monthlySales ?? []} /> */}
+          <PieChart title="Last 6 months" points={stats?.monthlySales ?? []} />
 
           <Button
             icon="account-plus"

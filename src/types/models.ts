@@ -28,3 +28,7 @@ export type DashboardStats = {
   revenue: number;
   monthlySales: ChartPoint[];
 };
+
+type ClientTotals = {
+  [clientId: number]: number;
+};

@@ -84,3 +84,31 @@ export async function deleteClient(id: number): Promise<void> {
 
   await db.runAsync("DELETE FROM clients WHERE id = ?", [id]);
 }
+
+// export async function getClientTotalSales(
+//   id: number,
+// ): Promise<ClientSummary | null> {
+//   const db = await getDatabase();
+
+//   return db.getFirstAsync<ClientSummary>(
+//     `
+//     SELECT
+//       c.id,
+//       c.name,
+//       c.phone,
+//       c.email,
+//       COUNT(s.id) AS salesCount,
+//       COALESCE(SUM(s.amount), 0) AS totalSales
+//     FROM clients c
+//     LEFT JOIN sales s
+//       ON s.client_id = c.id
+//     WHERE c.id = ?
+//     GROUP BY
+//       c.id,
+//       c.name,
+//       c.phone,
+//       c.email
+//     `,
+//     [id],
+//   );
+// }

@@ -39,6 +39,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
     clientCount: number;
     saleCount: number;
     revenue: number;
+    
   }>(`
     SELECT
       (SELECT COUNT(*) FROM clients) AS clientCount,
@@ -61,6 +62,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
     )
     ORDER BY month ASC
   `);
+  
 
   return {
     clientCount: summary?.clientCount ?? 0,
